@@ -135,7 +135,24 @@ public class LinkPullerApplication implements ActionListener {
             String command = e.getActionCommand();
 
             if (command.equals("Submit")) {
-                ta.setText(inputArea.getText());
+                try {
+                    String website = inputArea.getText();
+                    URL websiteURL = new URL(website); // insert url. converts users website address into a url
+                    URLConnection websiteConnection = websiteURL.openConnection();
+                    websiteConnection.setRequestProperty("User-Agent", "Mozilla 5.0 (Windows; U; " + "Windows NT 5.1; en-US; rv:1.8.0.11) ");
+                    BufferedReader HTMLreader = new BufferedReader(
+                            new InputStreamReader(websiteConnection.getInputStream()));
+                    String htmlLine;
+                    while ((htmlLine = HTMLreader.readLine()) != null) {
+                        String originalLine = htmlLine;
+                    }
+                    HTMLreader.close();
+                } catch (Exception ex) {
+                    System.out.println(ex);
+                }
+
+               ta.setText(inputArea.getText());
+
             } else if (command.equals("Reset")) {
                 inputArea.setText("");
                 ta.setText("");
@@ -144,7 +161,7 @@ public class LinkPullerApplication implements ActionListener {
             } else {
                 statusLabel.setText("Cancel Button clicked.");
             }
-// test
+// testt
 
         }
     }
