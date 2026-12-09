@@ -14,6 +14,7 @@ public class LinkPullerApplication implements ActionListener {
     private JMenuItem cut, copy, paste, selectAll;
     private JTextArea outputArea; //typing area
     private JTextArea urlinputArea;
+    private JTextArea filterArea;
     private int screenWIDTH=800;
     private int screenHEIGHT=700;
 
@@ -28,7 +29,7 @@ public class LinkPullerApplication implements ActionListener {
     }
 
     private void prepareGUI() {
-        mainFrame = new JFrame("Java SWING Examples");
+        mainFrame = new JFrame("Link Puller Application");
         mainFrame.setSize(screenWIDTH, screenHEIGHT);
         mainFrame.setLayout(new BorderLayout());// makes boxes in the lid that are the same dimensions
 
@@ -87,7 +88,9 @@ public class LinkPullerApplication implements ActionListener {
         JButton Button5 = new JButton("Button 5");
 
         urlinputArea = new JTextArea(1,20);
+        filterArea = new JTextArea(1,15);
         controlPanel.add(urlinputArea);
+        controlPanel.add(filterArea);
         controlPanel.add(submitButton);
         controlPanel.add(resetButton);
         controlPanel.add(Uppercase);
@@ -138,6 +141,7 @@ public class LinkPullerApplication implements ActionListener {
                 outputArea.setText("");
                 try {
                     String website = urlinputArea.getText();
+                    String filter = filterArea.getText();
                     URL websiteURL = new URL(website); // insert url. converts users website address into a url
                     URLConnection websiteConnection = websiteURL.openConnection();
                     websiteConnection.setRequestProperty("User-Agent", "Mozilla 5.0 (Windows; U; " + "Windows NT 5.1; en-US; rv:1.8.0.11) ");
