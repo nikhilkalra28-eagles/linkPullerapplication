@@ -89,7 +89,10 @@ public class LinkPullerApplication implements ActionListener {
 
         urlinputArea = new JTextArea(1,20);
         filterArea = new JTextArea(1,15);
+        controlPanel.add(new JLabel("Website URL:")); // researched jlabel on google
         controlPanel.add(urlinputArea);
+
+        controlPanel.add(new JLabel("Filter:")); // researched Jlabel on google
         controlPanel.add(filterArea);
         controlPanel.add(submitButton);
         controlPanel.add(resetButton);
@@ -158,7 +161,9 @@ public class LinkPullerApplication implements ActionListener {
 
                             if (linkEnd > linkStart) { // checks that a valid ending position was found
                                 String link = htmlLine.substring(linkStart, linkEnd); // extracts url from html line
-                                outputArea.append(link + "\n");
+                                if (link.contains(filter)) {
+                                    outputArea.append(link + "\n");
+                                }
                                 htmlLine = htmlLine.substring(linkEnd + 1); // searches for more links on the same line
                             } else {
                                 break;
@@ -171,7 +176,9 @@ public class LinkPullerApplication implements ActionListener {
 
                             if (linkEnd > linkStart) { // link end > start
                                 String link = htmlLine.substring(linkStart, linkEnd); // extracts link
-                                outputArea.append(link + "\n");
+                                if (link.contains(filter)) {
+                                    outputArea.append(link + "\n");
+                                }
                                 htmlLine = htmlLine.substring(linkEnd + 1); // searches for more links on the same line
                             } else {
                                 break;
@@ -187,6 +194,7 @@ public class LinkPullerApplication implements ActionListener {
             } else if (command.equals("Reset")) {
                 urlinputArea.setText("");
                 outputArea.setText("");
+                filterArea.setText("");
             } else if (command.equals("Uppercase")) {
                 outputArea.setText(urlinputArea.getText().toUpperCase());
             } else {
