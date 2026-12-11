@@ -187,6 +187,7 @@ public class LinkPullerApplication implements ActionListener {
                     }
                     HTMLreader.close();
                 } catch (Exception ex) {
+                    outputArea.setText("Unable to access the website; Check the url is available");
                     System.out.println(ex);
                 }
 
