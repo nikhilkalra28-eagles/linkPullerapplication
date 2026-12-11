@@ -59,6 +59,8 @@ public class LinkPullerApplication implements ActionListener {
         outputArea = new JTextArea(); // ta = area can be typed in. j button. At a button = j button
         outputArea.setEditable(false);
         outputArea.setBounds(50, 5, screenWIDTH-100, screenHEIGHT-50);
+        outputArea.setBackground(Color.lightGray); // spicy extension
+        outputArea.setFont(new Font("Times New Roman", Font.BOLD, 18)); // research on google
         //mainFrame.add(mb);  //add menu bar
         // mainFrame.add(ta);//add typing area
         // mainFrame.setJMenuBar(mb); //set menu bar
@@ -143,6 +145,8 @@ public class LinkPullerApplication implements ActionListener {
             if (command.equals("Submit")) {
                 outputArea.setText("");
                 try {
+                    int totalLinks = 0;
+                    int matchingLinks = 0;
                     String website = urlinputArea.getText();
                     String filter = filterArea.getText();
                     URL websiteURL = new URL(website); // insert url. converts users website address into a url
@@ -161,7 +165,10 @@ public class LinkPullerApplication implements ActionListener {
 
                             if (linkEnd > linkStart) { // checks that a valid ending position was found
                                 String link = htmlLine.substring(linkStart, linkEnd); // extracts url from html line
+                                totalLinks++;
+
                                 if (link.contains(filter)) {
+                                    matchingLinks++;
                                     outputArea.append(link + "\n");
                                 }
                                 htmlLine = htmlLine.substring(linkEnd + 1); // searches for more links on the same line
@@ -186,6 +193,12 @@ public class LinkPullerApplication implements ActionListener {
                         }
                     }
                     HTMLreader.close();
+                    if (totalLinks == 0) {
+                        outputArea.setText("No links were found");
+                    } else if (matchingLinks == 0) {
+                        outputArea.setText("Links were found but does not have your filter word");
+                    }
+
                 } catch (Exception ex) {
                     outputArea.setText("Unable to access the website; Check the url is available");
                     System.out.println(ex);
